@@ -437,9 +437,8 @@ def test_no_file_writing_option_survives_the_guard(monkeypatch: pytest.MonkeyPat
         for parameter in command.params:
             if parameter.param_type_name != "option":
                 continue
-            type_name = type(parameter.type).__name__
             help_text = parameter.help or ""
-            names_a_path = "Path" in type_name or "File" in type_name
+            names_a_path = parameter.type_descriptor.is_path or parameter.type_descriptor.is_file
             if not names_a_path and not _WRITE_HELP_PATTERN.search(help_text):
                 continue
             for option in parameter.opts:
